@@ -213,7 +213,7 @@ header button {
     grid-template-areas: "stack";
     grid-template-columns: 20vw 1fr 30vh 1fr;
     grid-template-rows: 20vw 1fr 20vw;
-    background-image: url(images/mainpic02.png);
+    background-image: url(images/mainpic02.webp);
     background-position: center;
     background-repeat: no-repeat;
     background-size: contain;
@@ -511,7 +511,7 @@ img.fadein.show {
 .Tasting-Notes .yoin::before {
     content: "";
     position: absolute;
-    background-image: url(images/画像素材2ai-18.png);
+    background-image: url(images/画像素材2ai-18.webp);
     background-color: transparent;
     background-size: contain;
     background-position: center;
@@ -573,7 +573,7 @@ img.fadein.show {
     content: "";
     position: absolute;
     z-index: -2;
-    background-image: url(images/kazari01.png);
+    background-image: url(images/kazari01.webp);
     background-color: transparent;
     background-size: contain;
     background-position: center;

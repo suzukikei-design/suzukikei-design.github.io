@@ -214,7 +214,7 @@ main .r-img.active {
 
 }
     .top-section{
-background-image: url(image/mainpic02.png);
+background-image: url(image/mainpic02.webp);
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -538,7 +538,7 @@ span.strong {
     }
 
     #about-1 {
-        background-image: url(image/mainpic01.png);
+        background-image: url(image/mainpic01.webp);
         background-position: center;
         background-size: cover;
         background-repeat: no-repeat;
@@ -556,7 +556,7 @@ span.strong {
     }
 
     #about-2 {
-        background-image: url(image/mainpic03.png);
+        background-image: url(image/mainpic03.webp);
         background-position: center;
         background-size: cover;
         background-repeat: no-repeat;
@@ -581,7 +581,7 @@ span.strong {
         object-position: bottom;
     }
  #ACCESS {
-        background-image: url(image/mainpic05.png);
+        background-image: url(image/mainpic05.webp);
         background-position: center;
         background-size: cover;
         background-repeat: no-repeat;
@@ -600,7 +600,7 @@ span.strong {
     }
 
     #RESERVATION {
-        background-image: url(image/subpic-3-2.png);
+        background-image: url(image/subpic-3-2.webp);
         background-position: bottom right;
         background-size: cover;
         background-repeat: no-repeat;
@@ -627,17 +627,17 @@ span.strong {
    ============================================= */
 @media (max-width:768px) {
    #about-1{
-    background-image: url(image/mainpic01sp.png);
+    background-image: url(image/mainpic01sp.webp);
    }
 
  #about-2{
-    background-image: url(image/mainpic03sp.png);
+    background-image: url(image/mainpic03sp.webp);
  }
  #ACCESS{
-    background-image: url(image/mainpic05sp.png);
+    background-image: url(image/mainpic05sp.webp);
  }
   #RESERVATION{
-    background-image: url(image/subpic-3-2sp.png);
+    background-image: url(image/subpic-3-2sp.webp);
   }
 
 
@@ -673,7 +673,7 @@ p.menu-price{
     margin-top: 10px;
 }
     #ACCESS {
-        background-image: url(image/mainpic05.png);
+        background-image: url(image/mainpic05.webp);
         background-position: center;
         background-size: cover;
         background-repeat: no-repeat;
