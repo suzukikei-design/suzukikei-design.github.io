@@ -1,0 +1,807 @@
+/* ============================================
+   リセットスタイル
+   ============================================ */
+
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+dl,
+dd {
+    margin: 0;
+    padding: 0;
+}
+
+
+ul,
+ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+
+img {
+    max-width: 100%;
+    height: auto;
+    vertical-align: middle;
+    border-style: none;
+}
+
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: 100%;
+    border: none;
+    border-radius: 0;
+    background: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+
+input:focus,
+select:focus {
+    outline: none;
+}
+
+address {
+    font-style: normal;
+}
+
+.krona-one-regular {
+    font-family: "Krona One", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.zen-kaku-gothic-new-regular {
+    font-family: "Zen Kaku Gothic New", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.zen-kaku-gothic-new-regular-bold {
+    font-family: "Zen Kaku Gothic New", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+}
+
+.m-plus-1 {
+    font-family: "M PLUS 1", sans-serif;
+    font-optical-sizing: auto;
+    /* 可変 */
+    font-weight: 400;
+    font-style: normal;
+}
+
+body {
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    /* 文字を滑らかに */
+    color: #333;
+    font-family: "Zen Kaku Gothic New", sans-serif;
+}
+
+p {
+    font-family: "Zen Kaku Gothic New", sans-serif;
+}
+
+h2 {
+    font-family: "Krona One", sans-serif;
+    letter-spacing: 1.5px;
+    font-size: 2rem;
+    color: var(--red);
+    margin-bottom: 30px;
+}
+
+h3 {
+    font-size: 1.5rem;
+    line-height: 1.5;
+}
+
+h4 {
+    font-size: 1.2rem;
+    line-height: 1.5;
+}
+
+:root {
+    --beju: #E3C9B8;
+    --red: #D91A1A;
+    --brick: #b22222;
+    --yellow: #ffffe0;
+}
+
+/* 予約ボタンとロゴ、ハンバーガーメニューはPCサイズでは非表示 */
+div.menu-btn,
+div.overlay {
+    display: none;
+}
+
+.reserve-Btn,
+.sp-logo {
+    display: none;
+}
+
+/* 画面を2カラムにする */
+main .mainflame {
+    display: flex;
+}
+
+main .left-box {
+    width: 40vw;
+    margin-right: 60vw;
+}
+
+main .right-box {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 60vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+main .r-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+main .r-img.active {
+    opacity: 1;
+}
+
+
+/* ナビゲーションを左上に固定する */
+.nav-box {
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 30px;
+    background-color: var(--yellow);
+    width: 40vw;
+    /* ナビゲーションの高さ */
+    height: 120px;
+    margin-right: 60vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-box ul {
+    display: flex;
+    font-family: "M PLUS 1", sans-serif;
+}
+
+.nav-box li {
+    padding-right: 15px;
+    padding-left: 15px;
+}
+/* topセクション */
+.top-section {
+    margin-top: 120px;    
+    width: 100%;
+    height: calc(100vh - 120px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+}
+    .top-section{
+background-image: url(image/mainpic02.png);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+
+.top-logo {
+    width: 30vw;
+    height: auto;
+}
+
+/* ABOUTOセクション */
+#about-1,
+#about-2,
+#MENU,
+#ACCESS,
+#RESERVATION {
+    background-color: var(--beju);
+    padding: 100px 30px;
+}
+
+#about-1 .sub-pic1,
+#about-2 .sub-pic2 {
+    border-radius: 20px;
+    width: 70%;
+    height: auto;
+    object-fit: contain;
+    margin-top: 60px;
+    object-position: center;
+}
+
+#about-2 h4 {
+    margin-bottom: 30px;
+}
+
+/* MENUセクション */
+#MENU .menu-Card {
+    width: 80%;
+    height: fit-content;
+    padding: 20px;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    margin: 20px;
+    justify-content: center;
+}
+
+#MENU .menu-Card img {
+    width: 30vw;
+    height: 300px;
+    object-fit: cover;
+    margin-bottom: 20px;
+    margin-top: 20px;
+}
+
+#MENU .menu-Card p {
+    font-size: 16px;
+    line-height: 1.5;
+
+}
+ .card-left h3 {
+        text-align: center;
+        margin-top: 15px;
+    }
+ p.menu-price{
+    border: 1px solid #333;
+    padding: 5px 10px;
+    border-radius: 5px;
+    width: fit-content;
+    margin-top: 10px;
+}
+
+/* ACCESSセクション */
+#ACCESS {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#ACCESS address p,
+#ACCESS dl,
+#ACCESS .shop-info {
+    padding-top: 30px;
+    font-size: 16px;
+}
+
+#ACCESS dt {
+    font-weight: bold;
+}
+
+span.strong {
+    font-weight: bold;
+}
+
+/* RESERVATIONセクション */
+#RESERVATION h2 {
+    margin-bottom: 0;
+}
+
+#RESERVATION h3 {
+    margin-bottom: 30px;
+}
+
+.reservation-form input,
+.reservation-form #time {
+    background-color: #fff;
+    width: 70%;
+    padding: 8px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+    gap: 8px;
+}
+
+#RESERVATION .policy-section {
+    font-size: 16px;
+    margin-bottom: 15px;
+
+}
+
+#RESERVATION button {
+    background-color: var(--brick);
+    padding: 8px 20px;
+    width: 200px;
+    color: #fff;
+    border-radius: 8px;
+}
+
+#RESERVATION .button-area {
+    margin-bottom: 50px;
+}
+
+.tell {
+    font-weight: bold;
+    color: var(--brick);
+}
+
+.tell a {
+    font-weight: bold;
+}
+
+#RESERVATION .fotter-Img {
+    margin-top: 100px;
+    width: 100%;
+
+}
+
+/* =============================================
+   ノートPC～タブレットサイズ  
+   ============================================= */
+
+@media(max-width:1200px) {
+    .nav-box ul {
+        justify-content: space-around;
+        column-gap: 10px;
+    }
+
+    div.nav-box a {
+        font-size: 14px;
+    }
+
+    h2,
+    h3 {
+        font-size: 1.25rem;
+    }
+
+    p {
+        font-size: 0.8rem;
+    }
+    #MENU .menu-Card p {
+        font-size: 1rem;
+    }
+
+    .map iframe {
+        width: 500px;
+        height: auto;
+    }
+}
+
+@media (max-width:1180px) {
+    .reserve-Btn {
+        display: block;
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        width: 100px;
+        height: 100px;
+        border-radius: 50px;
+        background-color: var(--yellow);
+        color: var(--brick);
+        font-size: 1rem;
+    }
+
+    .sp-logo {
+        display: block;
+        width: 130px;
+        height: auto;
+    }
+
+    div.mainflame {
+        display: flex;
+        flex-direction: column;
+    }
+
+    main .right-box {
+        display: none;
+    }
+
+    main .left-box {
+        width: 100vw;
+        margin-right: 0;
+    }
+
+    .nav-box {
+        width: 100vw;
+        margin-right: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        columnp-gap: 50px;
+    }
+
+    .nav-box ul {
+        width: 80%;
+    }
+
+    .nav-box li {
+        padding-right: 15px;
+        padding-left: 15px;
+        background-color: #fff;
+        border-radius: 20px;
+        margin-right: 10px;
+
+    }
+
+    .top-logo {
+        width: 300px;
+        height: auto;
+    }
+    
+    #about-1 .sub-pic1,
+    #about-2 .sub-pic2 {
+        object-fit: cover;
+    }
+    div #about-1,
+    div #about-2,
+    div #MENU,
+    div #ACCESS,
+    div #RESERVATION {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    div #about-1 p,
+    div #about-2 p{
+        text-align: left;
+        font-size: 1.25rem;
+    }
+    div #MENU p,
+    div #RESERVATION p {
+        text-align: center;
+    }
+
+    #ACCESS address,
+    #ACCESS dl,
+    #ACCESS .shop-info {
+        padding-top: 15px;
+        text-align: center;
+    }
+
+    #MENU .menu-Card {
+        width: 80%;
+        align-items: center;
+        flex-direction: row;
+        column-gap: 20px;
+    }
+
+    #MENU .menu-Card p {
+        line-height: 1.25;
+        text-align: start;
+
+    }
+
+    #MENU .menu-Card img {
+        width: 300px;
+        height: 400px;
+        border: 12px solid var(--beju);
+        border-radius: 8px;
+    }
+
+    #MENU .menu-info {
+        width: 40%;
+    }
+
+    .reservation-form input,
+    .reservation-form #time {
+        background-color: #fff;
+        width: 350px;
+        padding: 8px;
+    }
+
+    #RESERVATION button {
+        width: 100px;
+    }
+
+    div .form-group {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    div .tell-box {
+        background-color: var(--yellow);
+        padding: 30px;
+        width: 350px;
+        height: fit-content;
+    }
+
+    #about-1 {
+        background-image: url(image/mainpic01.png);
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+  
+
+    #about-1 p,
+    #about-2 p {
+        color: #fff;
+        text-shadow: 0px 5px 5px #333;
+        backdrop-filter: blur(3px);
+        background-color: rgba(255, 255, 255, 0.3);
+        padding: 20px;
+
+    }
+
+    #about-2 {
+        background-image: url(image/mainpic03.png);
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    #about-2 h4 {
+        color: #fff;
+    }
+ #about-1 h2,   
+ #about-2 h3{
+     color: #fff;
+    background-color: var(--brick);
+    padding: 5px 20px;
+    border-radius: 20px;
+
+ }
+
+    #about-1 .sub-pic1,
+    #about-2 .sub-pic2 {
+        width: 300px;
+        height: 300px;
+        border-radius: 150px;
+        object-position: bottom;
+    }
+ #ACCESS {
+        background-image: url(image/mainpic05.png);
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+
+    .access-Text {
+        backdrop-filter: blur(5px);
+        background-color: rgba(255, 255, 255, 0.3);
+        padding: 20px;     
+                display: flex;
+        flex-direction: column;
+        justify-content: start;
+        align-items: center;
+        width: 70%;
+        
+    }
+
+    #RESERVATION {
+        background-image: url(image/subpic-3-2.png);
+        background-position: bottom right;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+
+    #RESERVATION h3 {
+        color: #fff;
+    }
+
+    .reservation-form {
+        backdrop-filter: blur(3px);
+        background-color: rgba(255, 255, 255, 0.3);
+        padding: 20px;
+        margin-bottom: 20px;
+        width: 70%;
+    }
+
+    .reservation-form label {
+        color: #fff;
+    }
+}
+/* =============================================
+   スマホ
+   ============================================= */
+@media (max-width:768px) {
+   #about-1{
+    background-image: url(image/mainpic01sp.png);
+   }
+
+ #about-2{
+    background-image: url(image/mainpic03sp.png);
+ }
+ #ACCESS{
+    background-image: url(image/mainpic05sp.png);
+ }
+  #RESERVATION{
+    background-image: url(image/subpic-3-2sp.png);
+  }
+
+
+    #about-1 .sub-pic1,
+    #about-2 .sub-pic2 {
+        width: 300px;
+        height: 300px;
+        border-radius: 150px;
+        object-position: bottom;
+    }
+
+    #MENU .menu-Card {
+        flex-direction: column;
+        width: 100%;
+        padding:10px 5px 30px 5px;
+    }
+
+    #MENU .menu-Card img {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    #MENU .menu-info {
+        width: 90%;
+    }
+
+   
+p.menu-price{
+    border: 1px solid #333;
+    padding: 5px 10px;
+    border-radius: 5px;
+    width: fit-content;
+    margin-top: 10px;
+}
+    #ACCESS {
+        background-image: url(image/mainpic05.png);
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+
+    .access-Text {       
+        width: 100%;
+    }
+  
+    .reservation-form {
+        backdrop-filter: blur(3px);
+        background-color: rgba(255, 255, 255, 0.3);
+        padding: 20px;
+        margin-bottom: 20px;
+        width: 100%;
+    }
+
+    .reservation-form label {
+        color: #fff;
+    }
+.reservation-form input,
+.reservation-form #time {
+    width: 300px;
+  }
+
+
+    /* ハンバーガーメニュー */
+header{
+    width: 100%;
+    width: fit-content;
+}
+
+
+    div.menu-btn,
+    div.overlay {
+        display: block;
+    }
+
+    .nav-box {
+        display: none;
+    }
+
+    div.overlay {
+        background-color: #fff;
+        position: fixed;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        opacity: 0;
+        transform: translateX(100%);
+        transition: all 0.3s;
+        z-index: 99;
+    }
+
+    div.overlay.show {
+        opacity: 1;
+        transform: none;
+    }
+
+    .menu-Nav ul {
+        margin-top: 50px;
+    }
+
+    .menu-Nav ul li {
+        font-size: 20px;
+    }
+
+    .menu-btn {
+        width: 48px;
+        height: 48px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background-color: var(--brick);
+        position: fixed;
+        top: 10px;
+        right: 10px;
+        cursor: pointer;
+        z-index: 999;
+        border-radius: 5px;
+    }
+
+    .menu-line {
+        margin-top: 23px;
+        right: 0;
+        justify-self: center;
+        background: #fff;
+        display: block;
+        height: 2px;
+        width: 30px;
+        position: relative;
+        transition: all 0.3S;
+    }
+
+    .menu-line::before,
+    .menu-line::after {
+        content: "";
+        position: absolute;
+        display: block;
+        height: 2px;
+        width: 30px;
+        transition: all 0.3s;
+    }
+
+    .menu-line::before {
+        background: #fff;
+        top: -10px;
+    }
+
+    .menu-line::after {
+        background: #fff;
+        top: 10px;
+    }
+
+    .menu-line.active {
+        background: transparent;
+    }
+
+    .menu-line.active::before {
+        transform: rotate(45deg);
+        top: 0;
+    }
+
+    .menu-line.active::after {
+        transform: rotate(-45deg);
+        top: 0;
+    }
+}
