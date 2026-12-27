@@ -1,0 +1,928 @@
+/* =============================================
+   font
+   ============================================= */
+.anonymous-pro-regular {
+    font-family: "Anonymous Pro", monospace;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.parkinsans {
+    font-family: "Parkinsans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+
+.zen-maru-gothic-regular {
+    font-family: "Zen Maru Gothic", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* =============================================
+   カラー
+   ============================================= */
+:root {
+    --maincolor: #778899;
+    --pointcolor: red;
+    --textcolor: #fff;
+    --btncolor: #c71585;
+
+
+
+}
+
+/* =============================================
+   Reset Styles
+   ============================================= */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    color: var(--maincolor);
+    font-family: "Zen Maru Gothic", sans-serif;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: opacity 0.3s;
+}
+
+a:hover {
+    opacity: 0.7;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    vertical-align: middle;
+    border-radius: 16px;
+}
+
+section {
+    padding: 60px 40px;
+}
+
+h3,
+.english {
+    font-family: "Anonymous Pro", monospace;
+}
+
+h2 {
+    font-family: "Parkinsans", sans-serif;
+    font-size: 4.25rem;
+    letter-spacing: 1rem;
+}
+
+button {
+    all: unset;
+}
+/* =============================================
+   ローディング画面
+   ============================================= */
+/* 画面全体を覆う背景 */
+#loading {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; /* 一番手前に表示 */
+  transition: opacity 0.5s; /* 消える時のフワッとした効果 */
+}
+
+/* クルクル回るアニメーション部分 */
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #fff;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 読み込み完了後に付与する非表示用クラス */
+.loaded {
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+/* =============================================
+   ここから各要素
+   ============================================= */
+
+/* 画面下部固定 */
+.period {
+    position: fixed;
+    left: 30px;
+    bottom: 20px;
+    font-size: 1.5rem;
+}
+
+header p,
+header li {
+    font-family: "Anonymous Pro", monospace;
+}
+
+header nav {
+    position: fixed;
+    right: 30px;
+    bottom: 20px;
+    font-size: 1.5rem;
+    z-index: 999;
+}
+
+header ul {
+    display: flex;
+    column-gap: 20px;
+}
+
+.blue-Line {
+    position: fixed;
+    width: 20px;
+    height: 100vh;
+    background-color: var(--maincolor);
+    left: 0;
+    top: 0;
+}
+
+/* TOP要素 */
+section.top {
+    display: grid;
+    grid-template-columns: 10vw 10vw 30vw 1fr;
+    grid-template-rows: 1fr 1fr 1fr 1fr 1fr 1fr;
+    background-color: var(--maincolor);
+    height: 100vh;
+    overflow: hidden;
+    padding: 10px 20px;
+}
+
+.top-text1 {
+    grid-area: 1 / 1 / 2 / -1;
+    justify-self: center;
+    align-self: end;
+    font-size: 2rem;
+    letter-spacing: 1.2rem;
+    color: var(--textcolor);
+}
+
+.top-text2 {
+    grid-area: 5 / 4 / 6 /-1;
+    justify-self: end;
+    font-size: 2rem;
+    letter-spacing: 1.1px;
+    color: var(--textcolor);
+}
+
+.top-text3 {
+    grid-area: 2 / 1 / 3 / -1;
+    justify-self: center;
+    font-size: 2rem;
+    letter-spacing: 1.2rem;
+    padding-top: 0;
+    color: var(--textcolor);
+}
+
+a.scroll-btn {
+    grid-area: 5 / 1 / 6 / -1;
+    justify-self: center;
+    align-self: center;
+    z-index: 1200;
+    display: inline-block;
+    text-decoration: none;
+    font-size: 0.7em;
+    color: var(--textcolor);
+    letter-spacing: 0.1em;
+    padding-bottom: 70px;
+    position: relative;
+}
+
+a.scroll-btn::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 30px;
+    height: 30px;
+    margin-left: -15px;
+    border-left: 1px solid var(--textcolor);
+    border-bottom: 1px solid var(--textcolor);
+    transform: rotate(-45deg);
+    box-sizing: border-box;
+    animation-name: arrow-animation;
+    animation-duration: 1s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes arrow-animation {
+    0% {
+        top: 0;
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        top: 40px;
+        opacity: 0;
+    }
+}
+
+#svg1 {
+    grid-area: 2/ 1 / 5/ -1;
+    z-index: 999;
+    width: 90%;
+    height: 80vh;
+    align-self: start;
+    justify-self: center;
+
+}
+
+.st0.char {
+    /* z-index: 999; */
+    opacity: 0;
+    fill: var(--textcolor);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: char-fadein 0.8s ease-out forwards;
+}
+
+@keyframes char-fadein {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+#svg2 {
+    grid-area: 2/ 1 / 5/ -1;
+    z-index: 1;
+    align-self: start;
+    fill: none !important;
+    stroke: var(--pointcolor);
+    stroke-width: 2px;
+    stroke-dasharray: 10000;
+    stroke-dashoffset: 10000;
+    animation: svg2-animation 4s infinite ease-in-out;
+    animation-direction: alternate;
+}
+
+@keyframes svg2-animation {
+    0% {
+        stroke-dashoffset: 10000;
+        /* fill: transparent; */
+    }
+
+    100% {
+        stroke-dashoffset: 0;
+        /* fill: var(--pointcolor); */
+    }
+}
+
+/* =============================================
+   ABOUT
+   ============================================= */
+h2 {
+    opacity: 0.2;
+    transform: translateX(200px);
+    transition: all 1s;
+}
+
+span.sp-br {
+    display: none;
+}
+
+h2.show {
+    opacity: 1;
+    transform: none;
+    transition: all 1s;
+}
+
+h2.color {
+    opacity: 0.2;
+    transform: translateX(200px);
+    transition: all 1s;
+}
+
+h2.color.show {
+    opacity: 1;
+    transform: none;
+    transition: all 1s;
+}
+
+
+.a-box {
+    padding: 20px;
+}
+
+.english.title-Text {
+    position: relative;
+    width: fit-content;
+    padding-bottom: 40px;
+    border: 2px solid var(--maincolor);
+    padding: 5px 50px;
+    border-radius: 15px;
+    margin-top: 20px;
+    margin-bottom: 40px;
+}
+
+.english.title-Text.color {
+    border: 2px solid var(--textcolor);
+}
+
+.about-Box {
+    display: flex;
+    margin-left: auto;
+    margin-right: auto;
+    column-gap: 30px;
+    justify-content: center;
+    align-items: center;
+}
+
+img.pf-img {
+    width: 180px;
+    height: 180px;
+    border-radius: 90px;
+    object-fit: cover;
+    opacity: 0.2;
+    transition-duration: 1s;
+    transform: scale(0.95) translateY(-20%) rotate(-30deg);
+}
+
+img.pf-img.show {
+    opacity: 1;
+    transform: scale(1);
+    animation: floating 3s ease-in-out infinite alternate;
+    animation-delay: 1s;
+}
+
+@keyframes floating {
+    0% {
+        transform: translateY(0) rotate(0);
+    }
+
+    100% {
+        transform: translateY(-10%) rotate(5deg);
+    }
+}
+
+
+.english.Namebox {
+    background-color: var(--pointcolor);
+    color: var(--textcolor);
+    padding: 8px;
+    border-radius: 8px;
+}
+
+.Namebox.name {
+    letter-spacing: 0.8em;
+}
+
+.about-text {
+    padding: 8px;
+    background-image: linear-gradient(to right, red 50%, rgba(255, 255, 255, 0) 0%),
+        /* 上 */
+        linear-gradient(to bottom, red 50%, rgba(255, 255, 255, 0) 0%),
+        /* 右 */
+        linear-gradient(to right, red 50%, rgba(255, 255, 255, 0) 0%),
+        /* 下 */
+        linear-gradient(to bottom, red 50%, rgba(255, 255, 255, 0) 0%);
+    /* 左 */
+
+    /* 破線のサイズ（幅 10px, 太さ 2px など） */
+    background-size: 4px 2px, 2px 4px, 4px 2px, 2px 4px;
+    background-repeat: repeat-x, repeat-y, repeat-x, repeat-y;
+    background-position: 0 0, 100% 0, 0 100%, 0 0;
+
+    animation: border-dance 3s infinite linear;
+    padding: 20px;
+}
+
+
+
+/* =============================================
+   WORK-flayer&bannar
+   ============================================= */
+div.gallary {
+    justify-self: center;
+}
+
+div.gallary ul {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.gallary-2 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 30%;
+}
+
+
+.gallary ul li {
+    width: 400px;
+    height: auto;
+}
+
+.gallary ul img {
+    width: 100%;
+    margin-bottom: 20px;
+    border: 2px solid var(--maincolor);
+}
+
+.gallary p {
+    border: 1px solid;
+    padding: 5px 15px;
+    border-radius: 20px;
+}
+
+p.w-text {
+    border: none;
+    font-size: 1rem;
+}
+
+.gallary ul img:hover {
+    animation: floating-2 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes floating-2 {
+    0% {
+        transform: translateY(0) rotate(0);
+    }
+
+    100% {
+        transform: translateY(-5%) rotate(5deg);
+    }
+}
+
+div.work-Box {
+    padding: 20px;
+}
+
+.work-Box.color {
+    background-color: var(--maincolor);
+    color: #fff;
+}
+
+.pic-move.color {
+    border: 2px solid var(--textcolor);
+
+}
+
+div#WORK-WEB {
+    margin-top: 20px;
+    margin-bottom: 40px;
+    /* 破線の背景を作成 */
+    background-image: linear-gradient(to right, red 50%, rgba(255, 255, 255, 0) 0%),
+        /* 上 */
+        linear-gradient(to bottom, red 50%, rgba(255, 255, 255, 0) 0%),
+        /* 右 */
+        linear-gradient(to right, red 50%, rgba(255, 255, 255, 0) 0%),
+        /* 下 */
+        linear-gradient(to bottom, red 50%, rgba(255, 255, 255, 0) 0%);
+    /* 左 */
+
+    /* 破線のサイズ（幅 10px, 太さ 2px など） */
+    background-size: 20px 2px, 2px 20px, 20px 2px, 2px 20px;
+    background-repeat: repeat-x, repeat-y, repeat-x, repeat-y;
+    background-position: 0 0, 100% 0, 0 100%, 0 0;
+
+    animation: border-dance 3s infinite linear;
+    padding: 20px;
+    animation-play-state: paused;
+}
+
+div#WORK-WEB:hover {
+    animation-play-state: running;
+}
+
+@keyframes border-dance {
+    0% {
+        background-position: 0 0, 100% 0, 0 100%, 0 0;
+    }
+
+    100% {
+        background-position: 20px 0, 100% 20px, -20px 100%, 0 -20px;
+    }
+}
+
+#svg-3 {
+    width: 200px;
+    height: fit-content;
+    position: fixed;
+    bottom: 20px;
+    right: 10px;
+    stroke-dasharray: 1791;
+    stroke-dashoffset: 1791;
+    animation: svg3-animation 4s infinite ease-in-out;
+    animation-direction: alternate;
+    z-index: 777;
+}
+
+@keyframes svg3-animation {
+    0% {
+        stroke-dashoffset: 1791;
+        fill: transparent;
+    }
+
+    100% {
+        stroke-dashoffset: 0;
+        fill: var(--pointcolor);
+    }
+}
+
+
+/* =============================================
+  ◆WORK詳細ページ 
+   ============================================= */
+button.return-Btn {
+    right: 30px;
+    top: 20px;
+    position: fixed;
+    background-color: var(--pointcolor);
+    padding: 15px 30px;
+    color: var(--textcolor);
+    border-radius: 20px;
+    transition: 1s;
+
+}
+
+button.return-Btn:hover {
+    letter-spacing: 3.5px;
+    background-color: var(--btncolor);
+}
+
+.work-Content {
+    display: flex;
+    justify-content: space-between;
+    align-content: center;
+    width: 100%;
+    gap: 25px;
+}
+
+.web-imgs {
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: center;
+    width: 100%;
+    row-gap: 20px;
+}
+
+.one-img {
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: center;
+    width: 100%;
+    row-gap: 20px;
+
+}
+.f-img.small{
+    width: 300px;
+}
+
+
+.work-Content img {
+    width: 70%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 0;
+    border: 15px solid var(--maincolor);
+}
+
+.sp-br {
+    display: block;
+}
+
+img.webimg {
+    width: 70%;
+    height: auto;
+    border-radius: 24px;
+    object-fit: cover;
+    object-position: center;
+}
+
+img.webimg.sp {
+    max-width: 440px;
+}
+
+img.webimg.spmu {
+    max-width: 350px;
+    height: auto;
+    border: none;
+}
+
+.work-Textbox {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    row-gap: 20px;
+}
+
+div.text-Box {
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+    border: 1px solid var(--maincolor);
+    border-radius: 20px;
+}
+
+span.strong {
+    font-weight: bold;
+}
+
+div.tool {
+    border: 1px solid var(--maincolor);
+    padding: 20px;
+    height: 400px;
+    width: auto;
+    margin-top: 50px;
+    border-radius: 20px;
+}
+
+div.text-Box:nth-of-type(even) {
+    background-color: var(--maincolor);
+    color: var(--textcolor);
+}
+
+/* =============================================
+   レスポンシブ対応
+   ============================================= */
+@media (max-width:1446px) {
+    .gallary ul li {
+        width: 100%;
+        max-width: 350px;
+        height: auto;
+    }
+}
+
+@media (max-width:1270px) {
+    .gallary ul li {
+        /* width: 250px; */
+        width: calc((100vw / 3) -10px);
+    }
+
+    .top-text1,
+    .top-text2,
+    .top-text3 {
+        font-size: 1.25rem;
+    }
+}
+
+
+@media (max-width:972px) {
+ .blue-Line {
+        display: none;
+    }
+    section.top {
+        padding: 20px 10px;
+    }
+
+    .top-text2 {
+        margin-top: 10px;
+    }
+
+    .top-text3 {
+        margin-top: 10px;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    div.gallary ul {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+    }
+
+    .gallary ul li {
+        all: unset;
+        width: 70%;
+        padding-left: auto;
+        padding-right: auto;
+    }
+
+    .gallary div {
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+    }
+
+    .gallary-2 {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 80px;
+        width: 100%;
+    }
+
+    section#WORK {
+        padding: 0px;
+    }
+
+    .work-Box.color,
+    .work-Box {
+        width: 100%;
+    }
+
+
+    div.work-Content {
+        flex-direction: column;
+        align-content: center;
+        justify-content: center;
+    }
+
+    .web-imgs {
+        width: 70%;
+        height: auto;
+    }
+
+    .work-Content img {
+        width: 70%;
+        align-self: center;
+        height: auto;
+    }
+
+    .work-Textbox {
+        width: 100%;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin-top: 50px;
+    }
+
+    div.tool {
+        width: 70%;
+        height: fit-content;
+        justify-self: center;
+        align-self: center;
+        order: 3;
+    }
+
+    .work-Textbox.sp-order1 {
+        order: 1;
+    }
+
+    div.sp-order2 {
+        order: 2;
+    }
+}
+
+@media (max-width:768px) {
+    section.top {
+        padding: 0px 8px;
+        width: 100vw;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        grid-template-rows: 1fr 1fr 1fr 1fr 1fr;
+    }
+
+   
+    .top-text1,
+    .top-text3 {
+        text-align: center;
+        font-size: 1rem;
+        letter-spacing: 0.8rem;
+        justify-self: start;
+    }
+
+    a.scroll-btn {
+        grid-area: 4 / 2 / 5 / 3;
+        justify-self: center;
+        align-self: center;
+    }
+
+    .top-text2 {
+        grid-area: 5 / 2/ 6 /6;
+        justify-self: center;
+        align-self: start;
+        padding-right: 20px;
+        font-size: 1rem;
+    }
+
+    #svg1 {
+        grid-area: 3/ 1 / 5/ -1;
+        width: 80vw;
+        height: auto;
+        display: block;
+        justify-self: start;
+    }
+
+    #svg2 {
+        align-self: center;
+        justify-self: start;
+        width: 80vw;
+        height: auto;
+        display: block;
+    }
+
+
+    .about-Box {
+        display: flex;
+        flex-direction: column;
+        row-gap: 20px;
+    }
+
+    h2 {
+        font-size: 1rem;
+        line-height: 0.8rem;
+    }
+
+    .gallary ul li {
+        width: 100%;
+    }
+
+    a.scroll-btn {
+        grid-area: 5 / 1/ 6 / 2;
+        justify-self: center;
+        align-self: self-end;
+    }
+
+    .english.title-Text {
+        padding: 5px 10px;
+    }
+
+    h2.english.title-Text.color {
+        font-size: 1rem;
+    }
+
+    .work-Content img {
+        width: 100%;
+        margin-top: 50px;
+    }
+
+    .web-imgs {
+        all: unset;
+        max-width: 100%;
+        height: auto;
+        margin-top: 10px;
+    }
+
+    .work-Content img {
+        border: 5px solid var(--maincolor);
+    }
+
+    img.webimg {
+        margin-top: 25px;
+        margin-bottom: 20px;
+        height: auto;
+        object-fit: contain;
+        border: 5px solid var(--maincolor);
+    }
+
+    .web-imgs p {
+        padding-top: 10px;
+        text-align: center;
+
+    }
+
+    span.sp-br {
+        display: block;
+    }
+
+
+}
